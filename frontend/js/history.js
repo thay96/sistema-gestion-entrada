@@ -77,7 +77,7 @@ function renderHistoryTable(records) {
       <tr>
         <td>${statusHtml}</td>
         <td><code>${escapeHtml(r.documento)}</code></td>
-        <td><strong>${escapeHtml(r.nombre)}</strong></td>
+        <td><strong>${escapeHtml(r.nombre)}</strong>${r.telefono ? `<div style="font-size:.75rem;color:var(--text-muted);margin-top:2px;">Tel. ${escapeHtml(r.telefono)}</div>` : ''}</td>
         <td>${escapeHtml(r.empresa)}</td>
         <td><span class="tipo-chip ${tipoClass}">${r.tipo_persona}</span></td>
         <td style="max-width:160px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;"

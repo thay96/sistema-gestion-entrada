@@ -309,22 +309,19 @@
                                 <input type="tel" id="entryTelefono" placeholder="+57 300 000 0000" />
                             </div>
 
-                            <div class="form-group form-group--full">
-                                <label for="entryMotivo">Motivo de la visita <span
-                                        class="optional">(opcional)</span></label>
-                                <textarea id="entryMotivo" rows="3"
-                                    placeholder="Describa brevemente el motivo..."></textarea>
-                            </div>                      
-
                             <div class="form-group">
-                                <label>Presenta soporte de seguridad social <span class="required">*</span></label>
-                                <div class="radio-group">
-                                    <label class="radio-option"><input type="radio" name="soporteSS" value="Si" />
-                                        Sí</label>
-                                    <label class="radio-option"><input type="radio" name="soporteSS" value="No" />
-                                        No</label>
-                                    <label class="radio-option"><input type="radio" name="soporteSS" value="N/A" />
-                                        N/A</label>
+                                <label for="entryMotivo">Motivo de la visita <span
+                                        class="optional"></span></label>
+                                <div class="select-wrapper">
+                                    <select id="entryMotivo">
+                                        <option value="">Seleccione...</option>
+                                        <option value="Entregar equipo">Entregar equipo</option>
+                                        <option value="Recoger equipo">Recoger equipo</option>
+                                    </select>
+                                    <svg class="select-arrow" width="13" height="13" viewBox="0 0 24 24" fill="none"
+                                        stroke="currentColor" stroke-width="2.5">
+                                        <polyline points="6 9 12 15 18 9" />
+                                    </svg>
                                 </div>
                             </div>
 

@@ -16,16 +16,16 @@ const Entry = {
   async create(data) {
     const {
       visitante_id, tipo_persona, motivo, foto,
-      arl, eps, soporte_seguridad_social, notificacion_riesgo, autoriza_datos,
+      arl, eps, notificacion_riesgo, autoriza_datos,
     } = data;
     const [result] = await pool.execute(
       `INSERT INTO ingresos
          (visitante_id, tipo_persona, motivo, foto,
-          arl, eps, soporte_seguridad_social, notificacion_riesgo, autoriza_datos)
-       VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?)`,
+          arl, eps, notificacion_riesgo, autoriza_datos)
+       VALUES (?, ?, ?, ?, ?, ?, ?, ?)`,
       [
         visitante_id, tipo_persona, motivo || null, foto || null,
-        arl || null, eps || null, soporte_seguridad_social,
+        arl || null, eps || null,
         notificacion_riesgo, autoriza_datos,
       ]
     );
@@ -153,6 +153,7 @@ const Entry = {
         v.documento,
         v.nombre,
         v.empresa,
+        v.telefono,
         i.tipo_persona,
         i.motivo,
         i.hora_entrada,
@@ -161,7 +162,6 @@ const Entry = {
         i.foto,
         i.arl,
         i.eps,
-        i.soporte_seguridad_social,
         i.notificacion_riesgo,
         i.autoriza_datos
       FROM ingresos i

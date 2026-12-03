@@ -310,7 +310,6 @@ entryForm.addEventListener("submit", async (e) => {
     motivo: motivoTextarea.value.trim(),
     arl: arlSelect.value,
     eps: epsSelect.value,
-    soporte_seguridad_social: (document.querySelector('input[name="soporteSS"]:checked') || {}).value || "",
     notificacion_riesgo: (document.querySelector('input[name="notificacionRiesgo"]:checked') || {}).value || "",
     autoriza_datos: (document.querySelector('input[name="autorizaDatos"]:checked') || {}).value || "",
   };
@@ -320,7 +319,6 @@ entryForm.addEventListener("submit", async (e) => {
     nombre: "Nombre completo",
     empresa: "Empresa",
     tipo_persona: "Tipo de persona",
-    soporte_seguridad_social: "Presenta soporte de seguridad social",
     notificacion_riesgo: "Notificación de riesgo y punto de encuentro",
     autoriza_datos: "Autoriza el tratamiento de datos personales",
   };
@@ -394,3 +392,16 @@ window.startEntryFormClock = startEntryFormClock;
 window.stopEntryFormClock = stopEntryFormClock;
 window.startCamera = startCamera;
 window.stopCamera = stopCamera;
+
+// Protección: si el documento trae caracteres basura, se borra y se pide reescanear.
+// Es independiente del escáner: solo revisa el valor final del campo.
+let timerValidarDocumento = null;
+documentoInput.addEventListener('input', () => {
+  clearTimeout(timerValidarDocumento);
+  timerValidarDocumento = setTimeout(() => {
+    if (/[^A-Za-z0-9.\-\s]/.test(documentoInput.value)) {
+      documentoInput.value = '';
+      showToast('La lectura de la cédula salió dañada. Vuelva a escanear.', 'error');
+    }
+  }, 600);
+});

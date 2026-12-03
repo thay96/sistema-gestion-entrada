@@ -42,16 +42,19 @@ const entriesController = {
             });
         }
       }
-      const SI_NO = ["Si", "No"];
-      const SI_NO_NA = ["Si", "No", "N/A"];
-      if (!SI_NO_NA.includes(soporte_seguridad_social)) {
-        return res.status(400).json({ success: false, message: 'Debe indicar si presenta soporte de seguridad social.' });
+      if (!/^[A-Za-z0-9.\-\s]{4,20}$/.test(documento.trim())) {
+        return res.status(400).json({ success: false, message: 'El número de documento no es válido. Escríbalo de nuevo o vuelva a escanear.' });
       }
+      const SI_NO = ["Si", "No"];
       if (!SI_NO.includes(notificacion_riesgo)) {
         return res.status(400).json({ success: false, message: 'Debe indicar si se hizo la notificación de riesgo y punto de encuentro.' });
       }
       if (!SI_NO.includes(autoriza_datos)) {
         return res.status(400).json({ success: false, message: 'Debe indicar si autoriza el tratamiento de datos personales.' });
+      }
+      const MOTIVOS = ["Entregar equipo", "Recoger equipo"];
+      if (motivo && !MOTIVOS.includes(motivo.trim())) {
+        return res.status(400).json({ success: false, message: 'El motivo de la visita no es válido.' });
       }
 
       // 1. Buscar si ya existe un visitante con este documento, SIN modificar nada todavía
@@ -194,11 +197,11 @@ const entriesController = {
         Documento: r.documento,
         Nombre: r.nombre,
         Empresa: r.empresa,
+       "Teléfono": r.telefono || "",
         Tipo: r.tipo_persona,
         Motivo: r.motivo || "",
         ARL: r.arl || "",
         EPS: r.eps || "",
-        "Soporte seg. social": r.soporte_seguridad_social || "",
         "Soporte seg. social": r.soporte_seguridad_social || "",
         "Notificación riesgo y punto de encuentro": r.notificacion_riesgo || "",
         "Autoriza datos personales": r.autoriza_datos || "",
